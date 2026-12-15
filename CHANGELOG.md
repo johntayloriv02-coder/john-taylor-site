@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15: The business email address
+
+Every page, the digital card and its contact file now show john@tailoraiconsulting.com instead of John's Gmail.
+Cloudflare Email Routing forwards it to his Gmail (checked with a real message the same day). The message form
+still goes through Formspree, unchanged.
+
 ## 2026-12-11: A centred top section with the logo in a label
 
 John's layout for the top of the home page: the big headline is gone. In its place the stacked logo, with "I keep
