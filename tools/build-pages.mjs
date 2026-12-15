@@ -13,7 +13,7 @@ const root = new URL('../', import.meta.url);
 const SITE = 'https://tailoraiconsulting.com';
 // The logo in the top bar, drawn by research/logos/build.mjs (change it there, never here).
 const LOGO = readFileSync(new URL('logo.html', import.meta.url), 'utf8').trim();
-const EMAIL = 'john.taylor.iv02@gmail.com';
+const EMAIL = 'john@tailoraiconsulting.com';
 // John's business phone, digits only (for example '8175550142'). While it is empty no page shows a number.
 const PHONE = '';
 // A photo of John, as a path from the site root, taller than wide (4 by 5). Drop it at img/john.jpg and rebuild:

@@ -13,6 +13,11 @@ John asked for more ways for a visitor to see how AI helps, and for the page not
 - Team language: "You deal with me", About and a new question, "Is it only you?", say that specialists from
   John's team step in when a job needs more hands, and that he stays the one point of contact.
 - "How it works" sits on a lighter green, and the pricing band is pale green instead of yellow.
+## 2026-12-15: The business email address
+
+Every page, the digital card and its contact file now show john@tailoraiconsulting.com instead of John's Gmail.
+Cloudflare Email Routing forwards it to his Gmail (checked with a real message the same day). The message form
+still goes through Formspree, unchanged.
 
 ## 2026-12-11: A centred top section with the logo in a label
 
