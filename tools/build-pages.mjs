@@ -16,6 +16,9 @@ const LOGO = readFileSync(new URL('logo.html', import.meta.url), 'utf8').trim();
 const EMAIL = 'john@tailoraiconsulting.com';
 // John's business phone, digits only (for example '8175550142'). While it is empty no page shows a number.
 const PHONE = '';
+// Social pages, in every footer. Swap Facebook for facebook.com/<username> once the Page has one.
+const FACEBOOK = 'https://www.facebook.com/profile.php?id=61597531683808';
+const INSTAGRAM = 'https://www.instagram.com/tailoraiconsulting/';
 // A photo of John, as a path from the site root, taller than wide (4 by 5). Drop it at img/john.jpg and rebuild:
 // it then shows on About and in the home page's "You deal with me" section. Until then About shows a marked
 // placeholder and the home page shows none.
@@ -168,7 +171,7 @@ ${main}</main>
     <li><a href="${up}policies/#privacy">Privacy Policy</a></li>
     <li><a href="${up}policies/#refunds">Refund &amp; Cancellation Policy</a></li>${REAL_ESTATE_LIVE || current === 'realestate' ? '\n    <li>' + trecLinks.replace('</a>\n', '</a></li>\n    <li>') + '</li>' : ''}
   </ul>
-  <p>&copy; 2026 Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+  <p>&copy; 2026 Tailor AI Consulting, Dallas&ndash;Fort Worth, Texas. <a href="${up}#contact">Send me a message</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>. <a href="${FACEBOOK}" target="_blank" rel="noopener">Facebook</a> &middot; <a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
 </footer>
 <a class="to-top" href="#top">Back to top</a>
 <script src="${up}${ver('vendor/lenis.min.js')}"></script>
