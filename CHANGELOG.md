@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-11: More pain points, a Marketing service and lighter greens
+
+John asked for more ways for a visitor to see how AI helps, and for the page not to be all one green.
+
+- "Where the week goes" and its pictures are gone. In its place, on a pale green band, "The week I can give back":
+  a table of eight rows read across (what the owner says, what I build, what changes), picked by John from three
+  mock-ups. It ends with a "Book a free consultation" button and a line saying only a handful of calls are taken
+  each week.
+- The services strip keeps its two panels. Custom jobs now lists dashboards, route planners, quotes and invoices,
+  and automations.
+- Team language: "You deal with me", About and a new question, "Is it only you?", say that specialists from
+  John's team step in when a job needs more hands, and that he stays the one point of contact.
+- "How it works" sits on a lighter green, and the pricing band is pale green instead of yellow.
 ## 2026-12-15: The business email address
 
 Every page, the digital card and its contact file now show john@tailoraiconsulting.com instead of John's Gmail.

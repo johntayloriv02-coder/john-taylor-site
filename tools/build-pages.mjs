@@ -253,7 +253,7 @@ ${setupSteps.map(([h, t], i) => `        <li><span aria-hidden="true">${i + 1}</
 // What search engines read about the business (schema.org). Only facts that are on the page.
 const schema = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService',
   name: 'Tailor AI Consulting', url: SITE + '/', email: EMAIL, ...(PHONE ? { telephone: '+1' + PHONE } : {}),
-  description: 'AI setup, custom tools, automations and websites for small businesses in Dallas\u2013Fort Worth.',
+  description: 'AI setup, custom tools, automations, websites and marketing for small businesses in Dallas\u2013Fort Worth.',
   founder: { '@type': 'Person', name: 'John Taylor' },
   areaServed: { '@type': 'Place', name: 'Dallas\u2013Fort Worth, Texas' },
   address: { '@type': 'PostalAddress', addressRegion: 'TX', addressCountry: 'US' } })}</script>`;
@@ -261,6 +261,7 @@ const faqs = [
   ['Do I need to know anything about AI?', 'No. You tell me how the work gets done today, in your own words. I choose the tools, set them up and show you and your team how to use them.'],
   ['What does the AI setup cover?', 'Choosing the right AI tools for your work, setting them up on your computers and phones, a walkthrough for you and your team, and 30 days of adjustments afterwards. Subscriptions to the tools themselves are paid by you, directly to the companies that make them. I will tell you what those cost before you buy anything.'],
   ['What happens after the 30 days?', `Everything I set up keeps working. If you would like me to stay on, a monthly plan runs from ${usd(planLow)} to ${usd(planTop)} a month. There is no contract to get out of.`],
+  ['Is it only you?', 'You deal with me from the first call to the finished job. When a job needs a skill or more hands than I have, I bring in a specialist from my team, people I choose and brief myself, and I check their work before you see it. The price we agreed does not change.'],
   ['What if AI would not actually help my business?', 'Then I will say so in the free consultation, and we stop there. Not every problem is an AI problem.'],
   ['Is the consultation really free?', 'Yes. One hour, by phone or video, with nothing to sign and no card asked for. You keep the list of what I would fix whether or not you hire me.'],
   ['What does it cost?', `The first hour is free. The AI setup is a one-time ${span(PRICES.setup)}, depending on how simple or complex yours is. If you want me to stay on, a monthly plan is ${planList} a month. After the consultation I write down the exact price, and you see it before anything starts or anything is charged.`],
@@ -268,68 +269,20 @@ const faqs = [
   ['What if I am not satisfied?', 'Tell me, and I refund what you paid in full.'],
   ['How do I pay?', 'By card, on Stripe\u2019s secure page. Once we have agreed the scope and price in writing, I email you an invoice or a pay link.'],
 ];
-// ---- Where the week goes: one row per pain, in the owner's words, with a picture of today and a picture of
-// it fixed (Jon Westrom's feedback, 2026-12-10: show the pain in pictures and a few words, then picture the
-// solution). The pictures are drawn in HTML and styled in styles.css (.pic); every name, number and amount in
-// them is invented, and the section says so.
-const phone = (cls, inner) => `<div class="ph ${cls}"><span class="ph-ear"></span>${inner}</div>`;
-const pains = [
-  { say: 'The phone rings while you are on a job.', fix: 'A text goes back within a minute, so the caller does not try the next name on the list.',
-    nowAlt: 'A phone showing three missed calls and a voicemail.', thenAlt: 'A phone showing a text sent automatically one minute after a missed call, and the customer replying.',
-    now: phone('', `<p class="ph-time">2:31</p>
-              <p class="ph-note"><b>Missed call</b><span>(817) 555-0142</span><i>2:14 PM</i></p>
-              <p class="ph-note"><b>Missed call</b><span>(817) 555-0142</span><i>2:19 PM</i></p>
-              <p class="ph-note"><b>Missed call</b><span>(682) 555-0177</span><i>2:31 PM</i></p>`),
-    then: phone('lit', `<p class="ph-who">(817) 555-0142</p>
-              <p class="ph-meta">Missed call, 2:14 PM</p>
-              <p class="bub out">Sorry I missed you, I am on a job. What do you need?</p>
-              <p class="ph-meta right">Sent for you, 2:15 PM</p>
-              <p class="bub in">Water heater is leaking. Can you come today?</p>`) },
-  { say: 'Estimates get written at the kitchen table at night.', fix: 'Your job notes become a finished estimate. You check it and send it before you leave the driveway.',
-    nowAlt: 'A pile of handwritten job notes under a clock that reads ten past ten at night.', thenAlt: 'A finished estimate with three lines and a total, drafted from the job notes.',
-    now: `<div class="pile"><div class="paper"></div><div class="paper"></div><div class="paper"><p class="paper-h">Job notes, Tuesday</p><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div class="clock"><span class="clock-face"></span><b>10:10 PM</b></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Estimate</p>
-              <p class="line"><span>Replace 40 gallon water heater</span><span>$1,450</span></p>
-              <p class="line"><span>New shutoff valve</span><span>$85</span></p>
-              <p class="line"><span>Haul away old unit</span><span>$75</span></p>
-              <p class="line total"><span>Total</span><span>$1,610</span></p>
-              <p class="tag">Drafted from your job notes</p></div>` },
-  { say: 'You did the work. Now you are chasing the money.', fix: 'Polite reminders go out on their own until the invoice is paid. You never have to make the awkward call.',
-    nowAlt: 'An invoice stamped 47 days late.', thenAlt: 'The same invoice with two reminders sent automatically and marked paid on day 12.',
-    now: `<div class="paper"><p class="paper-h">Invoice 1042</p>
-              <p class="line"><span>Due</span><span>October 3</span></p>
-              <p class="line total"><span>Amount</span><span>$1,850</span></p>
-              <p class="stamp">47 days late</p></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Invoice 1042</p>
-              <p class="line"><span>Day 3</span><span>Reminder sent</span></p>
-              <p class="line"><span>Day 10</span><span>Reminder sent</span></p>
-              <p class="line paid"><span>Day 12</span><span>Paid, $1,850</span></p></div>` },
-  { say: 'Everyone says to use AI. Nobody says where to start.', fix: 'One hour with me, free, and you leave with a short written plan: what to fix first, and what it costs.',
-    nowAlt: 'Four loose questions: Which AI? Is it safe? What does it cost? Who sets it up?', thenAlt: 'A one-page plan listing three things to fix in order, with a fixed price in writing.',
-    now: `<div class="asks"><span>Which AI?</span><span>Is it safe?</span><span>What does it cost?</span><span>Who sets it up?</span></div>`,
-    then: `<div class="paper lit"><p class="paper-h">Your plan</p>
-              <ol class="plan"><li>Text back every missed call</li><li>Draft estimates from job notes</li><li>Send invoice reminders</li></ol>
-              <p class="tag">Fixed price, in writing</p></div>` },
+// ---- The week I can give back: one pale green band of pains in the owner's words, each naming what I build
+// (John, 2026-12-11: he preferred this to the rows of pictures that Jon Westrom's feedback had led to, and
+// asked for the things by name: dashboards, route planners, quotes, invoicing, websites, pictures, videos, ads).
+const more = [
+  ['The phone rings while I am on a job.', 'Missed-call text back', 'The caller gets a text within a minute.'],
+  ['I write estimates at night.', 'Quote maker', 'Job notes become a priced quote on the spot.'],
+  ['I am chasing money I already earned.', 'Invoicing', 'Invoices and reminders go out on their own.'],
+  ['Half the morning goes to who drives where.', 'Route planner', 'The day&rsquo;s stops in the best order.'],
+  ['Nobody knows where a job stands.', 'Dashboard', 'Every job on one screen.'],
+  ['My website looks ten years old.', 'Website', 'Fast on a phone, one tap to call.'],
+  ['My photos do not do the work justice.', 'Product shots and videos', 'Studio-style pictures and short promo videos.'],
+  ['I pay for ads and cannot tell what works.', 'Ads', 'Versions tested side by side; the money follows the winner.'],
 ];
-const painRows = pains.map((p) => `      <article class="pain">
-        <div class="pain-text">
-          <h3>${p.say}</h3>
-          <p>${p.fix}</p>
-        </div>
-        <figure class="pic">
-          <figcaption>Today</figcaption>
-          <div class="scene" role="img" aria-label="${p.nowAlt}"><div class="scene-in" aria-hidden="true">
-              ${p.now}
-          </div></div>
-        </figure>
-        <figure class="pic pic-then">
-          <figcaption>With it set up</figcaption>
-          <div class="scene" role="img" aria-label="${p.thenAlt}"><div class="scene-in" aria-hidden="true">
-              ${p.then}
-          </div></div>
-        </figure>
-      </article>`).join('\n');
+const moreRows = more.map(([say, what, change]) => `        <tr><td>${say}</td><td>${what}</td><td>${change}</td></tr>`).join('\n');
 // ---- What it costs. The home page carries three figures and a link; the pricing page carries the detail.
 const refundPromise = (up) => `<div class="promise">
       <p>If you are not satisfied with the work, tell me and I refund what you paid in full.</p>
@@ -348,17 +301,20 @@ write('index.html', page({ path: '', title: 'Tailor AI Consulting | Small busine
     <a class="quiet hero-under" href="pricing/">See what it costs</a>
   </section>
 
-  <section class="week" id="week" aria-labelledby="week-h">
-    <div class="week-head">
-      <h2 class="h2" id="week-h">Where the week goes</h2>
-      <p>Four things I hear from nearly every owner, and what each looks like once it is fixed. An example week: the names and numbers are made up.</p>
+  <section class="more" id="more" aria-labelledby="more-h">
+    <div class="more-head">
+      <h2 class="h2" id="more-h">The week I can give back</h2>
+      <p>What I hear from owners most, and what I build for each.</p>
     </div>
-    <div class="week-rows">
-${painRows}
-    </div>
-    <div class="statement">
-      <p>Recognize one of these? That is where we would start.</p>
-      <a class="btn btn-yellow" href="#contact" ${bookAsk}>${BOOK}</a>
+    <table class="more-table">
+      <thead><tr><th scope="col">What you tell me</th><th scope="col">What I build</th><th scope="col">What changes</th></tr></thead>
+      <tbody>
+${moreRows}
+      </tbody>
+    </table>
+    <div class="more-foot">
+      <p>I only take a handful of these calls each week, so book yours now.</p>
+      <a class="btn btn-green" href="#contact" ${bookAsk}>${BOOK}</a>
     </div>
   </section>
 
@@ -397,13 +353,14 @@ ${painRows}
           <h3 class="svc-name" id="custom-jobs-h">Custom jobs</h3>
           <div class="svc-body">
             <div class="svc-text">
-              <p>Work built around how your business runs. These three come up most; if yours is something else, ask.</p>
+              <p>Tools built around how your business runs. These four come up most; if yours is something else, ask.</p>
               <a class="btn btn-yellow" href="#contact" data-ask="a custom job">Ask about a custom job</a>
             </div>
             <dl class="ex-jobs">
-              <div><dt>Custom tools</dt><dd>A job board your crew opens on their phones.</dd></div>
+              <div><dt>Dashboards</dt><dd>Every job, who has it and what it is waiting on, on one screen.</dd></div>
+              <div><dt>Route planners</dt><dd>The day&rsquo;s stops in the best driving order.</dd></div>
+              <div><dt>Quotes and invoices</dt><dd>Priced from your job notes, sent the same day, chased until paid.</dd></div>
               <div><dt>Automations</dt><dd>A request comes in and the customer has a reply in a minute.</dd></div>
-              <div><dt>Websites</dt><dd>Fast on a phone, with one tap to call you.</dd></div>
             </dl>
           </div>
         </article>
@@ -466,6 +423,7 @@ ${painRows}
       <div class="who-text">
         <p class="about-lede">I&rsquo;m John Taylor. Tailor AI Consulting is my own business, here in Dallas&ndash;Fort Worth. When you write, I answer. When something needs fixing, I fix it.</p>
         <p>Most businesses run on relationships, yet a good part of every week goes to retyping, copying, chasing and reminding. I use AI to take that work back, so you and your people have more time for customers.</p>
+        <p>When a job needs more hands, my team steps in: specialists I choose and brief myself. You still deal with me, and I answer for the work.</p>
         <dl class="vows">
           <div><dt>A plain answer</dt><dd>If AI will not help your business, I say so in the free hour and we stop there.</dd></div>
           <div><dt>A written price</dt><dd>You see what I will do and what it costs before anything starts.</dd></div>
@@ -510,6 +468,7 @@ write('about/index.html', page({ path: 'about/', title: 'About | Tailor AI Consu
         <p>Most businesses run on relationships: with customers, with staff, with the people at home. Yet a good part of every week goes to work that has nothing to do with any of them. Retyping, copying, chasing, reminding.</p>
         <p>My aim is to free people from the repetitive and the unnecessary, so they have more time and attention for meaningful relationships, at work and outside it.</p>
         <p>AI does the repeating. People get to spend more time with people.</p>
+        <p>I do not do every job alone. When the work calls for it, I bring in specialists from my team. I choose them, I brief them, and I stay the person you talk to.</p>
       </div>
     </div>
   </section>

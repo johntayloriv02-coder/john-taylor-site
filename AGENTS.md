@@ -67,10 +67,21 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   screen the button lands a little below the middle). The old headline, "I find the work your business still does
   by hand, and build AI to do it.", is no longer on the page; it lives on in the page description and the share
   picture. The home page's top bar has no logo, because the label is the logo.
-- **The home page sells the pain first** (Jon's feedback, 2026-12-10): "Where the week goes" sits right under the
-  top section, one row per pain in the owner's words, with a picture of today and a picture of it fixed (`pains` in
-  `tools/build-pages.mjs`, drawn in HTML, styled under `.pic` in `styles.css`). Everything in the pictures is
-  invented and the section says so. Keep the words few.
+- **The home page sells the pain first**: right under the top section sits "The week I can give back", a pale
+  green band holding a table of eight rows read across: what the owner says, what I build, what changes (`more`
+  in `tools/build-pages.mjs`). History, all 2026-12-11: it replaced the rows of pictures that Jon Westrom's
+  feedback had led to; a first version listed fourteen pains and John found it hard to follow, so he picked this
+  table from three mock-ups ("less is more"). Do not add rows or bring the pictures back unless he asks. The band
+  ends with "I only take a handful of these calls each week, so book yours now." and a "Book a free consultation"
+  button; John may give a real number of calls to put there.
+- **Name the things I build** (John, 2026-12-11): dashboards, route planners, quotes, invoicing, websites, product
+  shots, promo videos, ads; the table carries them. The services strip stays at two panels, AI setup and Custom
+  jobs: a third, Marketing, was built and John had it taken off the same day. The Terms still list the services
+  without marketing; their wording is John's, so ask him before adding it.
+- **Team language** (John, 2026-12-11): he expects to pay other people out of the business to help build, as
+  contractors, never W-2 employees. The site says so without claiming a staff: "my team" means specialists he
+  chooses and briefs, he stays the one point of contact and answers for the work ("You deal with me", About, and
+  the question "Is it only you?"). Do not write "we", "our staff" or "employees", and do not count or name people.
 - Refunds: a full refund if the client is not satisfied (John's rule, 2026-12-08). The Refund policy, the pricing
   section, the pop-up and the common questions all say so; keep them in step.
 - Button labels: the main yellow buttons say "Book a free consultation" (they open the message form with the
@@ -102,8 +113,9 @@ Render copy (service "johntaylor-AI Consulting", Westrom Group team) and `render
   services strip are invented and the page says so. Do not add client names, Westrom tools or screenshots.
 - Keep Terms of Service, Privacy Policy and Refund & Cancellation Policy (on `policies/`, linked in every footer).
   Their wording is John's; do not rewrite it without asking.
-- Design (John picked it from three options): one bottle-green field, cream type, one pale yellow used for
-  the pricing band and the main buttons. Newsreader (headings, prices) and Hanken Grotesk (body).
+- Design (John picked it from three options): a bottle-green field, cream type, one pale yellow used for
+  the pricing band and the main buttons. The pricing band is pale green too, no longer yellow (John, 2026-12-11; About's values band is still yellow). Not all one green (John, 2026-12-11): "The week I can give back" is a pale green
+  band with dark type (`--sage`) and "How it works" sits on a lighter green (`--green-mid`). Newsreader (headings, prices) and Hanken Grotesk (body).
   The paragraph under a page's headline and the one beside each section heading are also Newsreader, larger and
   in full cream (John, 2026-12-11, picked from three mock-ups; he also looked at three other body typefaces and
   kept Hanken Grotesk). The short detail lines stay Hanken Grotesk in `--fg-body`; labels and captions use the
